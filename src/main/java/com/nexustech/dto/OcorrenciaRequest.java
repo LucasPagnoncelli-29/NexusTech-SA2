@@ -1,4 +1,4 @@
-    package com.nexustech.dto;
+package com.nexustech.dto;
 
-    public record OcorrenciaRequest(String relato) {
-    }
+public record OcorrenciaRequest(String relato) {
+}
