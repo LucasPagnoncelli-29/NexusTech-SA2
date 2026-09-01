@@ -1,0 +1,97 @@
+<div style="display:flex; gap:30px; padding:20px;">
+
+    <!-- COLUNA ESQUERDA -->
+
+    <div style="width:50%;">
+
+        <h2>Gerar Laudo Técnico (RAG)</h2>
+
+        <textarea
+            rows="8"
+            style="width:100%;"
+            [ngModel]="relatoInput()"
+            (ngModelChange)="relatoInput.set($event)">
+        </textarea>
+
+        <br><br>
+
+        <button (click)="enviarRelatoRAG()">
+
+            @if(carregando()){
+
+                Gerando Laudo...
+
+            } @else {
+
+                Gerar Laudo
+
+            }
+
+        </button>
+
+        @if(laudoGerado()){
+
+            <hr>
+
+            <h3>Laudo Gerado</h3>
+
+            <p><strong>Equipamento:</strong> {{laudoGerado()?.equipamento}}</p>
+
+            <p><strong>Gravidade:</strong> {{laudoGerado()?.gravidade}}</p>
+
+            <p><strong>Resumo:</strong> {{laudoGerado()?.resumoFalha}}</p>
+
+            <ul>
+
+                @for(acao of laudoGerado()?.acoesRecomendadas; track acao){
+
+                    <li>{{acao}}</li>
+
+                }
+
+            </ul>
+
+        }
+
+    </div>
+
+    <!-- COLUNA DIREITA -->
+
+    <div style="width:50%;">
+
+        <h2>Busca Semântica</h2>
+
+        <input
+            style="width:100%;"
+            [ngModel]="termoBuscaInput()"
+            (ngModelChange)="termoBuscaInput.set($event)">
+
+        <br><br>
+
+        <button (click)="executarBuscaSemantica()">
+
+            Buscar
+
+        </button>
+
+        <br><br>
+
+        @for(item of resultadosBusca(); track item){
+
+            <div style="border:1px solid gray; padding:10px; margin-bottom:10px;">
+
+                <h4>{{item.equipamento}}</h4>
+
+                <p>{{item.resumoFalha}}</p>
+
+                <p><b>{{item.gravidade}}</b></p>
+
+                <p>{{item.pontuacaoSimilaridade}}%</p>
+
+            </div>
+
+        }
+
+    </div>
+
+</div>
