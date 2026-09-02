@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { LaudoTecnicoDTO, LaudoBuscaDTO } from '../models/manutencao.model';
+import { LaudoTecnicoDTO } from '../models/manutencao.model';
 
 @Injectable({
   providedIn: 'root'
@@ -10,28 +10,23 @@ export class ManutencaoService {
 
   private http = inject(HttpClient);
 
-  private api = 'http://localhost:8080/api/v1/manutencao';
-
   processarComRAG(relatoBruto: string): Observable<LaudoTecnicoDTO> {
+
     return this.http.post<LaudoTecnicoDTO>(
-      `${this.api}/processar-rag`,
-      relatoBruto,
+      '/api/v1/nexustech/ocorrencias/processar-e-salvar',
       {
-        headers: {
-          'Content-Type': 'text/plain'
-        }
+        relato: relatoBruto
       }
     );
+
   }
 
-  buscarPorSimilaridade(termo: string): Observable<LaudoBuscaDTO[]> {
+  buscarPorSimilaridade(termo: string): Observable<any[]> {
 
-    const params = new HttpParams()
-      .set('termo', termo);
-
-    return this.http.get<LaudoBuscaDTO[]>(
-      `${this.api}/busca-semantica`,
-      { params }
+    return this.http.get<any[]>(
+      '/api/v1/nexustech/ocorrencias/historico'
     );
+
   }
+
 }

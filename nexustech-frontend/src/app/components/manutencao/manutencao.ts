@@ -3,15 +3,19 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 import { ManutencaoService } from '../../services/manutencao.service';
-import {
-  LaudoTecnicoDTO,
-  LaudoBuscaDTO
-} from '../../models/manutencao.model';
+
+import { StreamLaudoComponent } from './stream-laudo/stream-laudo';
+import { DashboardMetricasComponent } from './dashboard-metricas/dashboard-metricas';
 
 @Component({
   selector: 'app-manutencao',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    StreamLaudoComponent,
+    DashboardMetricasComponent
+  ],
   templateUrl: './manutencao.html',
   styleUrl: './manutencao.css'
 })
@@ -21,12 +25,10 @@ export class Manutencao {
 
   relatoInput = signal('');
   termoBuscaInput = signal('');
-
   carregando = signal(false);
 
-  laudoGerado = signal<LaudoTecnicoDTO | null>(null);
-
-  resultadosBusca = signal<LaudoBuscaDTO[]>([]);
+  laudoGerado = signal<any>(null);
+  resultadosBusca = signal<any[]>([]);
 
   enviarRelatoRAG() {
 

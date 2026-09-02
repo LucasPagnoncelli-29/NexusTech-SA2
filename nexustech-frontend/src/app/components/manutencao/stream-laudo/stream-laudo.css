@@ -1,0 +1,14 @@
+.container{
+    padding:20px;
+}
+
+textarea{
+    width:100%;
+}
+
+pre{
+    background:#f5f5f5;
+    padding:15px;
+    border-radius:8px;
+    white-space:pre-wrap;
+}

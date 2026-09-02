@@ -1,0 +1,29 @@
+<div class="dashboard">
+
+    <h2>Dashboard de Métricas</h2>
+
+    <div class="card">
+
+        <h3>Latência Média</h3>
+
+        <h1>{{ latenciaMediaMs() | number:'1.0-0' }} ms</h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Custo Estimado</h3>
+
+        <h1>US$ {{ custoTotalUSD() | number:'1.3-3' }}</h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Assertividade</h3>
+
+        <h1>{{ taxaAltaFidelidade() | number:'1.0-0' }}%</h1>
+
+    </div>
+
+</div>

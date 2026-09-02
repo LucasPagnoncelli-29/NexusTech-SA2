@@ -1,0 +1,23 @@
+<div class="container">
+
+  <h2>Streaming de Laudo IA</h2>
+
+  <textarea
+    rows="6"
+    [(ngModel)]="relatoAtivo"
+    placeholder="Digite o relato da ocorrência">
+  </textarea>
+
+  <br><br>
+
+  <button>
+    Iniciar Stream
+  </button>
+
+  <hr>
+
+  <h3>Laudo Gerado</h3>
+
+  <pre>{{ textoLaudo() }}</pre>
+
+</div>
